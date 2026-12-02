@@ -66,6 +66,12 @@ For a shorter run, pass flags to the producer:
 make run-flow PRODUCER_ARGS="-rate=1000 -maxEvents=100000"
 ```
 
+To replay every downloaded day as fast as possible:
+
+```
+make run-flow PRODUCER_ARGS="-rate=0 -csvPath=dataset"
+```
+
 Running `make` on its own lists every target.
 
 ## Local addresses
