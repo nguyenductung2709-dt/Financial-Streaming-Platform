@@ -52,16 +52,10 @@ blocks, so a slow broker slows the replay down instead of filling up memory.
 Idempotent writes keep each partition in CSV order. The first record that fails stops
 the replay.
 
-**!!!**
-
-Throughput: about <N> events/s without a rate limit, compared with about <M> events/s
-when waiting for every acknowledgment (<machine and number of events>).
-
-Previous numbers:
-Without a rate limit, it reaches about 100k events/s on a 4-core machine. When it
-waited for every acknowledgment, it managed about 5k (issue #60).
-
-**!!!**
+Without a rate limit, it publishes about 204,000 events/s (the full week of 59.4 M
+trades, Apple M4, Docker limited to 10 CPUs; see
+[evaluation results](../../docs/evaluation-results.md)). An earlier version that waited
+for every acknowledgment managed about 4,200 events/s (issue #60).
 
 The last line of a run looks like
 `CSV processing completed: published=N skipped=N rejected=N topic="trade-events"`.
